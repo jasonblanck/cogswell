@@ -6,6 +6,7 @@ import PortfolioHealth from './views/PortfolioHealth.jsx';
 import MajorExpirations from './views/MajorExpirations.jsx';
 import LoanDebt from './views/LoanDebt.jsx';
 import CapitalProjects from './views/CapitalProjects.jsx';
+import Operations from './views/Operations.jsx';
 
 export default function App() {
   const [view, setView] = useState('health');
@@ -28,6 +29,7 @@ export default function App() {
             {view === 'expirations' && <MajorExpirations focus={focusLease} />}
             {view === 'debt' && <LoanDebt />}
             {view === 'capital' && <CapitalProjects />}
+            {view === 'operations' && <Operations />}
           </div>
           <footer className="border-t border-navy-700/60 px-6 py-6 text-center text-[11px] text-slate-500 tracking-[0.3em] uppercase">
             Cogswell Realty · Institutional Portfolio Intelligence · Confidential

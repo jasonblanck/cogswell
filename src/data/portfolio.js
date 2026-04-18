@@ -286,6 +286,89 @@ export const activityFeed = [
   { t: '10:48', kind: 'market', note: 'Manhattan medical office asking rents up 4.2% YoY (CBRE, Q1).' },
 ];
 
+// ────────────────────────────────────────────────────────────────────────────
+// Operations · rent collection · A/P · accounting
+
+export const operationsKpis = {
+  collectionsMtd: 14_820_000,
+  collectionsBudget: 15_200_000,
+  collectionRate: 0.974,
+  arBalance: 2_180_000,
+  arOver30: 820_000,
+  payablesDue: 3_640_000,
+  payablesApproved: 2_110_000,
+  cashOperating: 38_900_000,
+  cashReserves: 22_400_000,
+  closeDay: 4,
+  closeDayTarget: 5,
+};
+
+export const collectionsByAsset = [
+  { property: '505 Fifth Avenue', billed: 4_180_000, collected: 4_180_000, outstanding: 0, status: 'paid' },
+  { property: '55 Water Street', billed: 4_860_000, collected: 4_720_000, outstanding: 140_000, status: 'partial' },
+  { property: '125th Medical Tower', billed: 1_740_000, collected: 1_705_000, outstanding: 35_000, status: 'partial' },
+  { property: '88 Pine Street', billed: 2_210_000, collected: 2_210_000, outstanding: 0, status: 'paid' },
+  { property: '430 Broadway', billed: 980_000, collected: 720_000, outstanding: 260_000, status: 'delinquent' },
+  { property: '2180 Broadway', billed: 640_000, collected: 640_000, outstanding: 0, status: 'paid' },
+  { property: '14-22 Vestry', billed: 420_000, collected: 395_000, outstanding: 25_000, status: 'partial' },
+  { property: '1245 Park Avenue', billed: 380_000, collected: 250_000, outstanding: 130_000, status: 'delinquent' },
+];
+
+export const arAging = [
+  { bucket: 'Current', amount: 1_360_000 },
+  { bucket: '1–30 days', amount: 480_000 },
+  { bucket: '31–60 days', amount: 220_000 },
+  { bucket: '61–90 days', amount: 80_000 },
+  { bucket: '90+ days', amount: 40_000 },
+];
+
+export const payablesQueue = [
+  { vendor: 'Turner Construction', memo: 'Harlem Tower · nursing build-out · draw #2', amount: 1_420_000, due: '2026-04-22', status: 'approved', category: 'Capital' },
+  { vendor: 'Con Edison', memo: 'Portfolio · April utilities', amount: 386_400, due: '2026-04-25', status: 'approved', category: 'Utilities' },
+  { vendor: 'Cushman & Wakefield', memo: 'Leasing commission · Mount Sinai LOI', amount: 240_000, due: '2026-04-30', status: 'pending', category: 'Leasing' },
+  { vendor: 'ABM Industries', memo: 'Janitorial · 505 Fifth · April', amount: 118_200, due: '2026-04-27', status: 'approved', category: 'Operating' },
+  { vendor: 'Marsh McLennan', memo: 'Portfolio insurance · Q2 renewal', amount: 742_000, due: '2026-05-01', status: 'pending', category: 'Insurance' },
+  { vendor: 'Institutional Life Co.', memo: 'Harlem Tower · mortgage P&I', amount: 650_000, due: '2026-05-01', status: 'scheduled', category: 'Debt Service' },
+  { vendor: 'NYC Dept of Finance', memo: 'Real estate taxes · 55 Water', amount: 412_000, due: '2026-05-05', status: 'pending', category: 'Taxes' },
+  { vendor: 'Otis Elevator', memo: 'Modernization · 88 Pine', amount: 89_400, due: '2026-04-29', status: 'approved', category: 'Capital' },
+];
+
+export const cashFlow90 = [
+  { d: 'W-12', inflow: 3.4, outflow: 2.9 },
+  { d: 'W-11', inflow: 3.9, outflow: 2.6 },
+  { d: 'W-10', inflow: 3.6, outflow: 3.1 },
+  { d: 'W-9', inflow: 4.1, outflow: 3.4 },
+  { d: 'W-8', inflow: 3.8, outflow: 2.8 },
+  { d: 'W-7', inflow: 4.2, outflow: 3.0 },
+  { d: 'W-6', inflow: 3.9, outflow: 3.6 },
+  { d: 'W-5', inflow: 4.0, outflow: 2.7 },
+  { d: 'W-4', inflow: 4.3, outflow: 3.2 },
+  { d: 'W-3', inflow: 4.1, outflow: 2.9 },
+  { d: 'W-2', inflow: 4.4, outflow: 3.5 },
+  { d: 'W-1', inflow: 4.2, outflow: 3.1 },
+];
+
+export const closeChecklist = [
+  { task: 'Tenant receipts reconciled', owner: 'Controller', status: 'done' },
+  { task: 'Bank reconciliations (12 accounts)', owner: 'AP Lead', status: 'done' },
+  { task: 'CAM / escalation true-ups', owner: 'Asset Mgmt', status: 'done' },
+  { task: 'Accrual journal entries', owner: 'Controller', status: 'in-progress' },
+  { task: 'Capital project WIP roll-forward', owner: 'Construction', status: 'in-progress' },
+  { task: 'NOI variance memo · Principal review', owner: 'CFO', status: 'pending' },
+  { task: 'Lender compliance certificates', owner: 'Treasury', status: 'pending' },
+  { task: 'Investor distribution calculation', owner: 'CFO', status: 'pending' },
+];
+
+export const glSummary = [
+  { line: 'Rental income', mtd: 14.82, budget: 15.20, ytd: 58.9, prior: 56.1 },
+  { line: 'Operating expense', mtd: -4.62, budget: -4.70, ytd: -18.1, prior: -17.3 },
+  { line: 'Real estate taxes', mtd: -2.10, budget: -2.10, ytd: -8.4, prior: -8.0 },
+  { line: 'Net operating income', mtd: 8.10, budget: 8.40, ytd: 32.4, prior: 30.8 },
+  { line: 'Debt service', mtd: -3.04, budget: -3.04, ytd: -12.2, prior: -12.2 },
+  { line: 'Capital expenditures', mtd: -1.52, budget: -2.10, ytd: -6.1, prior: -4.2 },
+  { line: 'Free cash flow', mtd: 3.54, budget: 3.26, ytd: 14.1, prior: 14.4 },
+];
+
 // Friendly number formatters (kept here so every view is consistent)
 export const fmt = {
   compact(n) {

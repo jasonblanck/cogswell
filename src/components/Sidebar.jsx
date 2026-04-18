@@ -4,6 +4,7 @@ import {
   CalendarClock,
   Landmark,
   HardHat,
+  Receipt,
   FileText,
   Users,
   Briefcase,
@@ -15,6 +16,7 @@ const PRIMARY = [
   { id: 'expirations', label: 'Major Expirations', icon: CalendarClock, badge: 2 },
   { id: 'debt', label: 'Loan / Debt Tracking', icon: Landmark },
   { id: 'capital', label: 'Capital Projects', icon: HardHat },
+  { id: 'operations', label: 'Operations', icon: Receipt },
 ];
 
 const SECONDARY = [
