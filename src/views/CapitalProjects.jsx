@@ -203,7 +203,7 @@ export default function CapitalProjects() {
         <div className="panel p-5">
           <div className="panel-eyebrow">Manhattan Footprint</div>
           <div className="panel-title">Active Developments</div>
-          <div className="mt-4 overflow-hidden rounded-md border border-navy-700/60">
+          <div className="mt-4 overflow-x-auto rounded-md border border-navy-700/60">
             <table className="w-full text-sm">
               <thead className="bg-navy-900/70">
                 <tr className="text-[10px] uppercase tracking-[0.25em] text-slate-400">

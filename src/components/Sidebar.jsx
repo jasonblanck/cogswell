@@ -9,6 +9,7 @@ import {
   Users,
   Briefcase,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 
 const PRIMARY = [
@@ -25,10 +26,26 @@ const SECONDARY = [
   { id: 'fund', label: 'Fund Strategy', icon: Briefcase, disabled: true },
 ];
 
-export default function Sidebar({ current, onSelect }) {
+export default function Sidebar({ current, onSelect, mobile = false, onClose }) {
+  const containerClass = mobile
+    ? 'h-full w-full flex flex-col bg-navy-950 border-r border-navy-700/60 shadow-elev-lg'
+    : 'hidden lg:flex w-64 flex-col border-r border-navy-700/60 bg-navy-950/80';
+
   return (
-    <aside className="hidden lg:flex w-64 flex-col border-r border-navy-700/60 bg-navy-950/80">
-      <nav className="flex-1 px-4 py-6">
+    <aside className={containerClass}>
+      {mobile && (
+        <div className="flex items-center justify-between px-4 py-4 border-b border-navy-700/60">
+          <div className="panel-eyebrow">Command Center</div>
+          <button
+            onClick={onClose}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-navy-700/60 text-slate-300 hover:text-gold-300 hover:border-gold-500/60 transition"
+            aria-label="Close navigation"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+      <nav className="flex-1 px-4 py-6 overflow-y-auto">
         <div className="panel-eyebrow px-3 mb-3">Command</div>
         <ul className="space-y-1">
           {PRIMARY.map((item) => {
@@ -50,9 +67,7 @@ export default function Sidebar({ current, onSelect }) {
                     />
                     <span className="text-sm tracking-wide">{item.label}</span>
                   </span>
-                  {item.badge && (
-                    <span className="chip-gold">{item.badge}</span>
-                  )}
+                  {item.badge && <span className="chip-gold">{item.badge}</span>}
                 </button>
               </li>
             );

@@ -95,7 +95,7 @@ function Collections() {
 
       <div className="gold-hairline my-4" />
 
-      <div className="overflow-hidden rounded-md border border-navy-700/60">
+      <div className="overflow-x-auto rounded-md border border-navy-700/60">
         <table className="w-full text-sm">
           <thead className="bg-navy-900/60">
             <tr className="text-[10px] uppercase tracking-[0.25em] text-slate-400">
@@ -256,7 +256,7 @@ function Payables() {
 
       <div className="gold-hairline my-4" />
 
-      <div className="overflow-hidden rounded-md border border-navy-700/60">
+      <div className="overflow-x-auto rounded-md border border-navy-700/60">
         <table className="w-full text-sm">
           <thead className="bg-navy-900/60">
             <tr className="text-[10px] uppercase tracking-[0.25em] text-slate-400">
@@ -387,7 +387,7 @@ function GLSnapshot() {
       </div>
       <div className="panel-title">April 2026 · Snapshot</div>
       <div className="gold-hairline my-4" />
-      <div className="overflow-hidden rounded-md border border-navy-700/60">
+      <div className="overflow-x-auto rounded-md border border-navy-700/60">
         <table className="w-full text-sm">
           <thead className="bg-navy-900/60">
             <tr className="text-[10px] uppercase tracking-[0.25em] text-slate-400">

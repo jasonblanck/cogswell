@@ -6,6 +6,10 @@
   color-scheme: dark;
 }
 
+html.light {
+  color-scheme: light;
+}
+
 html,
 body,
 #root {
@@ -18,6 +22,12 @@ body {
   color: #e8ecf2;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.light body {
+  background: #f5f1e8;
+  color: #0a1628;
 }
 
 /* Scrollbar */
@@ -105,4 +115,132 @@ body {
   background: linear-gradient(90deg, rgba(201,169,97,0) 0%, rgba(201,169,97,0.18) 50%, rgba(201,169,97,0) 100%);
   background-size: 200% 100%;
   animation: shimmer 4s linear infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LIGHT MODE — override the most-used navy/ivory utility classes so every
+   component stays the same but reads on a cream background.
+   ───────────────────────────────────────────────────────────────────────── */
+
+html.light {
+  --panel-surface: rgba(255, 255, 255, 0.85);
+  --panel-solid: #ffffff;
+  --base-bg: #f5f1e8;
+}
+
+html.light .bg-navy-950 { background-color: #ebe4cf !important; }
+html.light .bg-navy-950\/90 { background-color: rgba(245, 241, 232, 0.92) !important; }
+html.light .bg-navy-950\/80 { background-color: rgba(245, 241, 232, 0.82) !important; }
+html.light .bg-navy-950\/60 { background-color: rgba(245, 241, 232, 0.65) !important; }
+
+html.light .bg-navy-900 { background-color: #f2ecd9 !important; }
+html.light .bg-navy-900\/90 { background-color: rgba(255, 255, 255, 0.92) !important; }
+html.light .bg-navy-900\/80 { background-color: rgba(255, 255, 255, 0.88) !important; }
+html.light .bg-navy-900\/70 { background-color: rgba(255, 255, 255, 0.82) !important; }
+html.light .bg-navy-900\/60 { background-color: rgba(255, 255, 255, 0.72) !important; }
+html.light .bg-navy-900\/50 { background-color: rgba(255, 255, 255, 0.6) !important; }
+html.light .bg-navy-900\/40 { background-color: rgba(255, 255, 255, 0.45) !important; }
+
+html.light .bg-navy-800 { background-color: #ece5cf !important; }
+html.light .bg-navy-800\/90 { background-color: rgba(236, 229, 207, 0.9) !important; }
+html.light .bg-navy-800\/80 { background-color: rgba(236, 229, 207, 0.8) !important; }
+html.light .bg-navy-800\/70 { background-color: rgba(236, 229, 207, 0.7) !important; }
+html.light .bg-navy-800\/60 { background-color: rgba(236, 229, 207, 0.55) !important; }
+html.light .bg-navy-800\/50 { background-color: rgba(236, 229, 207, 0.45) !important; }
+html.light .bg-navy-800\/40 { background-color: rgba(236, 229, 207, 0.35) !important; }
+html.light .bg-navy-800\/30 { background-color: rgba(236, 229, 207, 0.25) !important; }
+
+html.light .bg-navy-700\/60 { background-color: rgba(212, 182, 95, 0.22) !important; }
+html.light .bg-navy-700\/40 { background-color: rgba(212, 182, 95, 0.14) !important; }
+
+html.light .bg-vignette {
+  background-image: radial-gradient(ellipse at top, rgba(201, 169, 97, 0.18), transparent 60%) !important;
+}
+
+/* Text */
+html.light .text-ivory { color: #0a1628 !important; }
+html.light .text-slate-200 { color: #1f2937 !important; }
+html.light .text-slate-300 { color: #334155 !important; }
+html.light .text-slate-400 { color: #52606d !important; }
+html.light .text-slate-500 { color: #64748b !important; }
+html.light .text-gold-300 { color: #7a5f28 !important; }
+html.light .text-gold-400 { color: #9c7a36 !important; }
+html.light .text-gold-400\/80 { color: rgba(156, 122, 54, 0.85) !important; }
+html.light .placeholder\:text-slate-500::placeholder { color: #94a3b8 !important; }
+
+/* Gradients */
+html.light .from-navy-800\/80 { --tw-gradient-from: rgba(236, 229, 207, 0.85) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(236, 229, 207, 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .from-navy-800\/70 { --tw-gradient-from: rgba(236, 229, 207, 0.75) var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(236, 229, 207, 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+html.light .to-navy-900\/80 { --tw-gradient-to: rgba(255, 255, 255, 0.85) var(--tw-gradient-to-position) !important; }
+html.light .to-navy-900\/70 { --tw-gradient-to: rgba(255, 255, 255, 0.75) var(--tw-gradient-to-position) !important; }
+
+/* Borders */
+html.light .border-navy-700\/60 { border-color: rgba(156, 122, 54, 0.24) !important; }
+html.light .border-navy-700\/70 { border-color: rgba(156, 122, 54, 0.32) !important; }
+html.light .border-navy-700\/50 { border-color: rgba(156, 122, 54, 0.2) !important; }
+html.light .border-navy-700\/40 { border-color: rgba(156, 122, 54, 0.16) !important; }
+html.light .border-navy-600\/60 { border-color: rgba(156, 122, 54, 0.28) !important; }
+html.light .border-navy-600\/40 { border-color: rgba(156, 122, 54, 0.18) !important; }
+html.light .divide-navy-700\/40 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(156, 122, 54, 0.16) !important;
+}
+html.light .divide-navy-700\/50 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(156, 122, 54, 0.2) !important;
+}
+
+/* Shadows softer on light */
+html.light .shadow-elev-lg {
+  box-shadow: 0 12px 40px -12px rgba(10, 22, 40, 0.18) !important;
+}
+
+/* Hairlines / chip backgrounds */
+html.light .gold-hairline {
+  background: linear-gradient(to right, transparent, rgba(156, 122, 54, 0.6), transparent);
+}
+
+html.light .panel {
+  border-color: rgba(156, 122, 54, 0.22) !important;
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* Recharts — soften grid lines & axis labels on light */
+html.light .recharts-cartesian-grid line {
+  stroke: #d9cda8 !important;
+}
+html.light .recharts-cartesian-axis-tick text {
+  fill: #52606d !important;
+}
+html.light .recharts-legend-item-text {
+  color: #334155 !important;
+}
+html.light .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border-color: #c9a961 !important;
+  color: #0a1628 !important;
+}
+
+/* Scrollbar */
+html.light ::-webkit-scrollbar-track { background: #ebe4cf; }
+html.light ::-webkit-scrollbar-thumb { background: #d4c9a5; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #b8934a; }
+
+/* Inputs */
+html.light input { color: #0a1628; }
+
+/* Ticker gauge (live dot) — already green, leave */
+
+/* Responsive helpers */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Mobile drawer overlay */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 11, 23, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 40;
+}
+html.light .drawer-overlay {
+  background: rgba(10, 22, 40, 0.3);
 }

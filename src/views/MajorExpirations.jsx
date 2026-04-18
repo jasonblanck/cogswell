@@ -60,7 +60,8 @@ function HeatMap({ onPick, selected }) {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 overflow-x-auto no-scrollbar">
+        <div className="min-w-[720px]">
         <div
           className="grid text-[10px] uppercase tracking-[0.3em] text-slate-500 px-2 mb-2"
           style={{ gridTemplateColumns: '260px repeat(8, minmax(0, 1fr))' }}
@@ -126,6 +127,7 @@ function HeatMap({ onPick, selected }) {
             </button>
           );
         })}
+        </div>
       </div>
     </div>
   );
@@ -137,8 +139,8 @@ function LeaseDetail({ lease }) {
 
   return (
     <div className="panel p-5">
-      <div className="flex items-start justify-between">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div className="min-w-0">
           <div className="flex items-center gap-2 mb-1">
             {lease.tag ? (
               <span className="chip-gold">{lease.tag}</span>
@@ -150,7 +152,7 @@ function LeaseDetail({ lease }) {
           <div className="panel-title">{lease.tenant}</div>
           <div className="text-sm text-slate-400">{lease.property} · Floors {lease.floors}</div>
         </div>
-        <div className="text-right">
+        <div className="sm:text-right">
           <div className="stat-label">Time to Expiry</div>
           <div className="font-display text-4xl brass-text">
             {years.toFixed(1)}<span className="text-lg text-slate-400 ml-1">yrs</span>
@@ -202,7 +204,7 @@ function MedicalExcellence() {
   const specs = harlemBuilding.medicalSpecs;
   return (
     <div className="panel p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
         <div>
           <div className="panel-eyebrow flex items-center gap-2">
             <HeartPulse className="h-3 w-3" /> Medical Excellence · Emblem Strategy
@@ -213,7 +215,7 @@ function MedicalExcellence() {
             building's medical DNA to compress deal time and defend valuation.
           </p>
         </div>
-        <span className="chip-gold">
+        <span className="chip-gold self-start md:self-auto">
           <ShieldCheck className="h-3 w-3" /> Medical-Grade Certified
         </span>
       </div>
@@ -233,7 +235,7 @@ function MedicalExcellence() {
 
       <div className="mt-6">
         <div className="panel-eyebrow mb-3">Qualified Medical / Life-Sci Tenants in Market</div>
-        <div className="overflow-hidden rounded-md border border-navy-700/60">
+        <div className="overflow-x-auto rounded-md border border-navy-700/60">
           <table className="w-full text-sm">
             <thead className="bg-navy-900/60">
               <tr className="text-[10px] uppercase tracking-[0.25em] text-slate-400">
@@ -282,7 +284,7 @@ function DealRoom() {
     <div className="panel p-6 relative overflow-hidden">
       <div className="absolute inset-0 shimmer-bg pointer-events-none" />
       <div className="relative">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
           <div>
             <div className="panel-eyebrow flex items-center gap-2">
               <Handshake className="h-3 w-3" /> Private Deal Room
@@ -294,7 +296,7 @@ function DealRoom() {
               underwriting the ten-year fixed loan today.
             </p>
           </div>
-          <div className="text-right">
+          <div className="md:text-right">
             <div className="stat-label">Target Debt Structure</div>
             <div className="font-display text-3xl brass-text">10-Year Fixed</div>
             <div className="text-[11px] text-slate-400">$142M · Institutional Life Co.</div>
@@ -305,8 +307,8 @@ function DealRoom() {
 
         {/* Timeline */}
         <div className="relative">
-          <div className="absolute top-8 left-4 right-4 h-px bg-gradient-to-r from-gold-500/10 via-gold-500/60 to-gold-500/10" />
-          <div className="grid grid-cols-6 gap-3">
+          <div className="hidden md:block absolute top-8 left-4 right-4 h-px bg-gradient-to-r from-gold-500/10 via-gold-500/60 to-gold-500/10" />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-3">
             {[
               { year: '2026', label: 'LOI signed', tone: 'gold', icon: Handshake, body: 'Principal & Chairman align · 10-yr debt package initiated' },
               { year: '2027', label: 'Lease executed', tone: 'gold', icon: Building2, body: 'Institutional lease booked · pre-leasing achieved' },
